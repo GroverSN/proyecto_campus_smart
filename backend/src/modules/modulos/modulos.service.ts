@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
-import { AuthenticatedUser } from '../../../common/decorators/current-user.decorator';
+import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
 import { CourseAccessService } from '../cursos/course-access.service';
 import { Leccion } from '../lecciones/entities/leccion.entity';
 import {

@@ -6,14 +6,14 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Repository } from 'typeorm';
-import { AuthenticatedUser } from '../../../common/decorators/current-user.decorator';
-import { normalizeStatus } from '../../../common/utils/status.util';
-import { Inscripcion } from '../../inscripciones/entities/inscripcion.entity';
-import { Leccion } from '../../lecciones/entities/leccion.entity';
-import { CursoSkillGenera } from '../../skills/entities/curso-skill-genera.entity';
-import { CursoSkillPrerequisito } from '../../skills/entities/curso-skill-prerequisito.entity';
-import { Skill } from '../../skills/entities/skill.entity';
-import { Usuario } from '../../usuarios/entities/usuario.entity';
+import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import { normalizeStatus } from '../../common/utils/status.util';
+import { Inscripcion } from '../inscripciones/entities/inscripcion.entity';
+import { Leccion } from '../lecciones/entities/leccion.entity';
+import { CursoSkillGenera } from '../skills/entities/curso-skill-genera.entity';
+import { CursoSkillPrerequisito } from '../skills/entities/curso-skill-prerequisito.entity';
+import { Skill } from '../skills/entities/skill.entity';
+import { Usuario } from '../usuarios/entities/usuario.entity';
 import { CourseAccessService } from './course-access.service';
 import {
   AddCursoSkillGeneraDto,

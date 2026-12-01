@@ -10,11 +10,7 @@ import { Usuario } from '../../usuarios/entities/usuario.entity';
 
 @Entity({ name: 'token_revocado' })
 export class TokenRevocado {
-  @PrimaryGeneratedColumn({
-    name: 'id_revocado',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_revocado', type: 'bigint' })
   idRevocado: number;
 
   @Column({ name: 'jti', type: 'varchar', length: 100, unique: true })

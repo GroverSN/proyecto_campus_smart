@@ -9,8 +9,8 @@ import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
 import { DataSource, Repository } from 'typeorm';
-import { AuthenticatedUser } from '../../../common/decorators/current-user.decorator';
-import { normalizeStatus } from '../../../common/utils/status.util';
+import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import { normalizeStatus } from '../../common/utils/status.util';
 import { CourseAccessService } from '../cursos/course-access.service';
 import { Leccion } from '../lecciones/entities/leccion.entity';
 import {

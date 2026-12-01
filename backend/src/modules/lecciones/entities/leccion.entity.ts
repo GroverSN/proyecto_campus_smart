@@ -15,11 +15,7 @@ import { CursoSkillGenera } from '../../skills/entities/curso-skill-genera.entit
 @Entity({ name: 'leccion' })
 @Unique(['idModulo', 'orden'])
 export class Leccion {
-  @PrimaryGeneratedColumn({
-    name: 'id_leccion',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_leccion', type: 'bigint' })
   idLeccion: number;
 
   @Column({ name: 'titulo', type: 'varchar', length: 200 })

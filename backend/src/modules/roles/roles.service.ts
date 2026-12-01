@@ -6,8 +6,8 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, In, Repository } from 'typeorm';
-import { Permiso } from '../../permisos/entities/permiso.entity';
-import { UsuarioRol } from '../../usuarios/entities/usuario-rol.entity';
+import { Permiso } from '../permisos/entities/permiso.entity';
+import { UsuarioRol } from '../usuarios/entities/usuario-rol.entity';
 import { AssignPermisosDto, CreateRolDto, UpdateRolDto } from './dto/rol.dto';
 import { RolPermiso } from './entities/rol-permiso.entity';
 import { Rol } from './entities/rol.entity';

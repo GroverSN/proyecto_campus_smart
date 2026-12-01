@@ -9,11 +9,7 @@ import { RolPermiso } from '../../roles/entities/rol-permiso.entity';
 
 @Entity({ name: 'permiso' })
 export class Permiso {
-  @PrimaryGeneratedColumn({
-    name: 'id_permiso',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_permiso', type: 'bigint' })
   idPermiso: number;
 
   @Column({ name: 'codigo', type: 'varchar', length: 100, unique: true })

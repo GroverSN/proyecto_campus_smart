@@ -22,8 +22,8 @@ import { memoryStorage } from 'multer';
 import {
   AuthenticatedUser,
   CurrentUser,
-} from '../../../common/decorators/current-user.decorator';
-import { RequirePermissions } from '../../../common/decorators/permissions.decorator';
+} from '../../common/decorators/current-user.decorator';
+import { RequirePermissions } from '../../common/decorators/permissions.decorator';
 import { ArchivosLeccionService } from './archivos-leccion.service';
 import {
   UpdateArchivoLeccionDto,

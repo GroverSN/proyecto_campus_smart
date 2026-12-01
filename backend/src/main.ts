@@ -2,8 +2,11 @@ import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { types } from 'pg';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
+
+types.setTypeParser(20, (val: string) => parseInt(val, 10));
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

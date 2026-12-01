@@ -1,4 +1,4 @@
--- ==========================================
+$2b$10$03Q1TAKb10FxBq5GzsD0xucFjGaPALXhXmxjlArjLrPmrisRzx8e6$2b$10$4V9L2HTDX1l3LM0uUmP4CempQBaVNwNJ30OluonJuqXmsnDUzIzS6$2b$10$BlJ73TWvebA/lOOBkubHXOIYrBGlh19T.JA7CH1g4qzbcGEuIumDu-- ==========================================
 -- SEEDER BASE: ROLES, PERMISOS, USUARIOS,
 -- SKILLS, CURSOS, MODULOS, LECCIONES Y PDFs
 -- ==========================================

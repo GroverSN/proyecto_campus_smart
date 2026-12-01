@@ -1,5 +1,9 @@
 import 'dotenv/config';
+import { types } from 'pg';
 import { DataSource } from 'typeorm';
+
+// OID 20 = int8 / bigint en PostgreSQL -> devolver como number en JS
+types.setTypeParser(20, (val: string) => parseInt(val, 10));
 import { Usuario } from '../modules/usuarios/entities/usuario.entity';
 import { Rol } from '../modules/roles/entities/rol.entity';
 import { Permiso } from '../modules/permisos/entities/permiso.entity';

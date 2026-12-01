@@ -14,11 +14,7 @@ import { Leccion } from '../../lecciones/entities/leccion.entity';
 @Entity({ name: 'modulo' })
 @Unique(['idCurso', 'orden'])
 export class Modulo {
-  @PrimaryGeneratedColumn({
-    name: 'id_modulo',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_modulo', type: 'bigint' })
   idModulo: number;
 
   @Column({ name: 'titulo', type: 'varchar', length: 200 })

@@ -1,9 +1,9 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { AuthenticatedUser } from '../../../common/decorators/current-user.decorator';
-import { normalizeStatus } from '../../../common/utils/status.util';
-import { Inscripcion } from '../../inscripciones/entities/inscripcion.entity';
+import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import { normalizeStatus } from '../../common/utils/status.util';
+import { Inscripcion } from '../inscripciones/entities/inscripcion.entity';
 import { Curso } from './entities/curso.entity';
 import { UsuarioCurso } from './entities/usuario-curso.entity';
 

@@ -13,11 +13,7 @@ import { Curso } from '../../cursos/entities/curso.entity';
 @Entity({ name: 'inscripcion' })
 @Unique(['idUsuario', 'idCurso'])
 export class Inscripcion {
-  @PrimaryGeneratedColumn({
-    name: 'id_inscripcion',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_inscripcion', type: 'bigint' })
   idInscripcion: number;
 
   @Column({

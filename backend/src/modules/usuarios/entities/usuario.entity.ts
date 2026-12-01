@@ -9,11 +9,7 @@ import { UsuarioRol } from './usuario-rol.entity';
 
 @Entity({ name: 'usuario' })
 export class Usuario {
-  @PrimaryGeneratedColumn({
-    name: 'id_usuario',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_usuario', type: 'bigint' })
   idUsuario: number;
 
   @Column({ name: 'nombres', type: 'varchar', length: 100 })

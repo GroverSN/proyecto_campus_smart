@@ -10,11 +10,7 @@ import { CursoSkillGenera } from './curso-skill-genera.entity';
 
 @Entity({ name: 'skill' })
 export class Skill {
-  @PrimaryGeneratedColumn({
-    name: 'id_skill',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_skill', type: 'bigint' })
   idSkill: number;
 
   @Column({ name: 'nombre', type: 'varchar', length: 150 })

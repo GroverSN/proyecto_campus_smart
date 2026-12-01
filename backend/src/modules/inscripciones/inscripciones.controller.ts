@@ -12,7 +12,7 @@ import { ApiBearerAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger'
 import {
   AuthenticatedUser,
   CurrentUser,
-} from '../../../common/decorators/current-user.decorator';
+} from '../../common/decorators/current-user.decorator';
 import { CreateInscripcionDto } from './dto/inscripcion.dto';
 import { InscripcionesService } from './inscripciones.service';
 

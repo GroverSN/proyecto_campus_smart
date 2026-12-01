@@ -7,8 +7,8 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcryptjs';
 import { DataSource, In, Repository } from 'typeorm';
-import { isActiveStatus } from '../../../common/utils/status.util';
-import { Rol } from '../../roles/entities/rol.entity';
+import { isActiveStatus } from '../../common/utils/status.util';
+import { Rol } from '../roles/entities/rol.entity';
 import {
   AssignRolesDto,
   CreateUsuarioDto,

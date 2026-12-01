@@ -10,11 +10,7 @@ import { Usuario } from '../../usuarios/entities/usuario.entity';
 
 @Entity({ name: 'password_reset_token' })
 export class PasswordResetToken {
-  @PrimaryGeneratedColumn({
-    name: 'id_token',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_token', type: 'bigint' })
   idToken: number;
 
   @Column({

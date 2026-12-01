@@ -6,8 +6,8 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
-import { AuthenticatedUser } from '../../../common/decorators/current-user.decorator';
-import { normalizeStatus } from '../../../common/utils/status.util';
+import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import { normalizeStatus } from '../../common/utils/status.util';
 import { ArchivoLeccion } from '../archivos-leccion/entities/archivo-leccion.entity';
 import { CourseAccessService } from '../cursos/course-access.service';
 import { Modulo } from '../modulos/entities/modulo.entity';

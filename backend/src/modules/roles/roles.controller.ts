@@ -10,7 +10,7 @@ import {
   Put,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { RequirePermissions } from '../../../common/decorators/permissions.decorator';
+import { RequirePermissions } from '../../common/decorators/permissions.decorator';
 import { AssignPermisosDto, CreateRolDto, UpdateRolDto } from './dto/rol.dto';
 import { RolesService } from './roles.service';
 

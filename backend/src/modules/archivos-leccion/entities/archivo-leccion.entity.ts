@@ -12,11 +12,7 @@ import { Leccion } from '../../lecciones/entities/leccion.entity';
 @Entity({ name: 'archivo_leccion' })
 @Unique(['idLeccion', 'orden'])
 export class ArchivoLeccion {
-  @PrimaryGeneratedColumn({
-    name: 'id_archivo',
-    type: 'bigint',
-    transformer: bigintTransformer,
-  })
+  @PrimaryGeneratedColumn({ name: 'id_archivo', type: 'bigint' })
   idArchivo: number;
 
   @Column({ name: 'titulo', type: 'varchar', length: 200 })

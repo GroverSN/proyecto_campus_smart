@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { RolPermiso } from '../../roles/entities/rol-permiso.entity';
+import { RolPermiso } from '../roles/entities/rol-permiso.entity';
 import { CreatePermisoDto, UpdatePermisoDto } from './dto/permiso.dto';
 import { Permiso } from './entities/permiso.entity';
 
