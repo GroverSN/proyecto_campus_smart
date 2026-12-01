@@ -1,0 +1,16 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Permiso } from '../permisos/entities/permiso.entity';
+import { UsuarioRol } from '../usuarios/entities/usuario-rol.entity';
+import { RolPermiso } from './entities/rol-permiso.entity';
+import { Rol } from './entities/rol.entity';
+import { RolesController } from './roles.controller';
+import { RolesService } from './roles.service';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Rol, Permiso, RolPermiso, UsuarioRol])],
+  controllers: [RolesController],
+  providers: [RolesService],
+  exports: [RolesService],
+})
+export class RolesModule {}

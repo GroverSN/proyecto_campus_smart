@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Campus Smart",
+    "slug": "campus-smart",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "campussmart",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "android": {
+      "package": "edu.campussmart.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1B4332"
+      },
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-document-picker",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}

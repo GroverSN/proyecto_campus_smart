@@ -1,0 +1,462 @@
+
+// =====================================================
+// CAMPUS SMART - MODELO RELACIONAL DBML
+// =====================================================
+
+// 1. USUARIOS, ROLES Y PERMISOS
+
+Table usuario {
+  id_usuario bigint [pk, increment]
+  nombres varchar(100) [not null]
+  apellido_paterno varchar(80) [not null]
+  apellido_materno varchar(80)
+  ci varchar(30) [not null, unique]
+  correo varchar(150) [not null, unique]
+  usuario varchar(50) [not null, unique]
+  password_hash varchar(255) [not null]
+  telefono varchar(25)
+  foto_perfil text
+  fecha_nac date
+  estado varchar(20) [not null, default: 'activo']
+}
+
+Table rol {
+  id_rol bigint [pk, increment]
+  nombre varchar(60) [not null, unique]
+  descripcion text
+  estado varchar(20) [not null, default: 'activo']
+}
+
+Table permiso {
+  id_permiso bigint [pk, increment]
+  codigo varchar(100) [not null, unique]
+  descripcion text
+  modulo varchar(100)
+  estado varchar(20) [not null, default: 'activo']
+}
+
+Table usuario_rol {
+  id_usuario bigint [pk]
+  id_rol bigint [pk]
+  fecha timestamp [not null]
+  id_asignador bigint
+}
+
+Table rol_permiso {
+  id_rol bigint [pk]
+  id_permiso bigint [pk]
+}
+
+Table password_reset_token {
+  id_token bigint [pk, increment]
+  id_usuario bigint [not null]
+  token_hash varchar(255) [not null, unique]
+  expira_en timestamp [not null]
+  usado_en timestamp
+  creado_en timestamp [not null]
+}
+
+Table token_revocado {
+  id_revocado bigint [pk, increment]
+  jti varchar(100) [not null, unique]
+  id_usuario bigint [not null]
+  expira_en timestamp [not null]
+  revocado_en timestamp [not null]
+}
+
+
+// 2. CURSOS, MODULOS, LECCIONES Y ARCHIVOS
+
+Table curso {
+  id_curso bigint [pk, increment]
+  titulo varchar(200) [not null]
+  descripcion text
+  objetivo text
+  imagen_portada text
+  semestre_recomendado smallint
+  estado varchar(30) [not null]
+  fecha_publicacion timestamp
+  fecha_modificacion timestamp
+}
+
+Table modulo {
+  id_modulo bigint [pk, increment]
+  titulo varchar(200) [not null]
+  descripcion text
+  orden int [not null]
+  id_curso bigint [not null]
+
+  indexes {
+    (id_curso, orden) [unique]
+  }
+}
+
+Table leccion {
+  id_leccion bigint [pk, increment]
+  titulo varchar(200) [not null]
+  descripcion text
+  orden int [not null]
+  introduccion text
+  id_modulo bigint [not null]
+
+  indexes {
+    (id_modulo, orden) [unique]
+  }
+}
+
+Table archivo_leccion {
+  id_archivo bigint [pk, increment]
+  titulo varchar(200) [not null]
+  descripcion text
+  nombre_original varchar(255)
+  nombre_almacenado varchar(255) [not null]
+  url_archivo text [not null]
+  tipo varchar(50) [not null]
+  tamano bigint [not null]
+  orden int [not null]
+  estado varchar(20) [not null, default: 'activo']
+  fecha timestamp
+  id_leccion bigint [not null]
+
+  indexes {
+    (id_leccion, orden) [unique]
+  }
+}
+
+
+// 3. RESPONSABLES DE CURSOS
+
+Table usuario_curso {
+  id_usuario bigint [pk]
+  id_curso bigint [pk]
+  rol varchar(20) [not null, note: 'creador o colaborador']
+}
+
+
+// 4. INSCRIPCIONES
+
+Table inscripcion {
+  id_inscripcion bigint [pk, increment]
+  fecha_solicitud timestamp [not null]
+  fecha_aprobacion timestamp
+  estado varchar(30) [not null]
+  id_usuario bigint [not null]
+  id_curso bigint [not null]
+
+  indexes {
+    (id_usuario, id_curso) [unique]
+  }
+}
+
+
+// 5. RECURSOS EDUCATIVOS
+
+Table recurso_educativo {
+  id_recurso bigint [pk, increment]
+  titulo varchar(200) [not null]
+  descripcion text
+  url_archivo text [not null]
+  nombre_archivo varchar(255) [not null]
+  fecha timestamp
+  estado_revision varchar(30) [not null]
+  id_usuario bigint [not null]
+  id_curso bigint [not null]
+}
+
+
+// 6. EVALUACIONES, PREGUNTAS Y OPCIONES
+
+Table evaluacion {
+  id_evaluacion bigint [pk, increment]
+  titulo varchar(200) [not null]
+  tipo varchar(50) [not null]
+  instrucciones text
+  tiempo_limite int
+  puntaje_maximo numeric(8,2) [not null]
+  nota_minima numeric(8,2) [not null]
+  fecha_publicacion timestamp
+  id_curso bigint [not null]
+}
+
+Table pregunta {
+  id_pregunta bigint [pk, increment]
+  enunciado text [not null]
+  tipo_pregunta varchar(50) [not null]
+  respuesta text
+  explicacion text
+  id_evaluacion bigint [not null]
+}
+
+Table opcion {
+  id_opcion bigint [pk, increment]
+  texto text [not null]
+  es_correcta boolean [not null]
+  orden int [not null]
+  estado varchar(20) [not null]
+  id_pregunta bigint [not null]
+
+  indexes {
+    (id_pregunta, orden) [unique]
+  }
+}
+
+
+// 7. GRUPOS DE ESTUDIO
+
+Table grupo_estudio {
+  id_grupo bigint [pk, increment]
+  nombre varchar(150) [not null]
+  descripcion text
+  estado varchar(30) [not null]
+}
+
+Table usuario_grupo {
+  id_usuario bigint [pk]
+  id_grupo bigint [pk]
+}
+
+
+// 8. PUBLICACIONES Y REACCIONES
+
+Table publicacion {
+  id_publicacion bigint [pk, increment]
+  descripcion text [not null]
+  url_imagen text
+  fecha timestamp
+  estado varchar(30) [not null]
+  id_usuario bigint [not null]
+}
+
+Table reaccion_p {
+  id_reaccion bigint [pk, increment]
+  tipo varchar(10) [not null, note: 'like o dislike']
+  fecha timestamp
+  id_publicacion bigint [not null]
+  id_usuario bigint [not null]
+
+  indexes {
+    (id_publicacion, id_usuario) [unique]
+  }
+}
+
+
+// 9. PROGRESO Y ACTIVIDAD DIARIA
+
+Table progreso {
+  id_progreso bigint [pk, increment]
+  lecciones_completadas int [not null]
+  total_lecciones int [not null]
+  porcentaje numeric(5,2) [not null]
+  id_usuario bigint [not null]
+  id_curso bigint [not null]
+
+  indexes {
+    (id_usuario, id_curso) [unique]
+  }
+}
+
+Table actividad_diaria {
+  id_usuario bigint [pk]
+  fecha date [pk]
+  id_leccion bigint
+}
+
+
+// 10. SKILLS Y RELACIONES CON CURSOS
+
+Table skill {
+  id_skill bigint [pk, increment]
+  nombre varchar(150) [not null]
+  categoria varchar(100)
+  estado varchar(30) [not null]
+  descripcion text
+}
+
+Table curso_skill_prerequisito {
+  id_curso bigint [pk]
+  id_skill bigint [pk]
+}
+
+Table curso_skill_genera {
+  id_curso bigint [pk]
+  id_skill bigint [pk]
+  id_leccion bigint [pk]
+}
+
+Table pregunta_skill {
+  id_pregunta bigint [pk]
+  id_skill bigint [pk]
+}
+
+
+// 11. INTELIGENCIA ARTIFICIAL Y DOMINIO DE SKILLS
+
+Table respuesta_ia {
+  id_respuesta_ia bigint [pk, increment]
+  tipo_respuesta varchar(50) [not null]
+  contenido text [not null]
+  proveedor varchar(100)
+  fecha timestamp
+}
+
+Table dominio_skill {
+  id_dominio_skill bigint [pk, increment]
+  nivel_dominio varchar(50)
+  porcentaje numeric(5,2) [not null]
+  fecha timestamp
+  id_respuesta_ia bigint
+  id_usuario bigint [not null]
+}
+
+Table skill_dominio_skill {
+  id_skill bigint [pk]
+  id_dominio_skill bigint [pk]
+}
+
+
+// 12. ROADMAP Y DETALLE DE RUTA
+
+Table roadmap {
+  id_ruta bigint [pk, increment]
+  nombre varchar(200) [not null]
+  descripcion text
+  fecha_generacion timestamp
+  fecha_inicio date
+  fecha_fin date
+  estado varchar(30) [not null]
+  id_usuario bigint [not null]
+  id_curso bigint [not null]
+  id_evaluacion bigint
+}
+
+Table detalle_ruta {
+  id_detalle_ruta bigint [pk, increment]
+  orden int [not null]
+  estado varchar(30) [not null]
+  obligatorio boolean [not null]
+  id_ruta bigint [not null]
+  id_modulo bigint
+  id_leccion bigint
+
+  indexes {
+    (id_ruta, orden) [unique]
+  }
+}
+
+
+// 13. RESPUESTAS DE EVALUACION POR USUARIO
+
+Table respuesta_evaluacion_usuario {
+  id_respuesta_ia bigint [pk]
+  id_evaluacion bigint [pk]
+  id_usuario bigint [pk]
+  fecha timestamp [pk]
+}
+
+
+// =====================================================
+// RELACIONES (FOREIGN KEYS)
+// =====================================================
+
+// Usuarios, roles y permisos
+
+Ref: usuario_rol.id_usuario > usuario.id_usuario
+Ref: usuario_rol.id_rol > rol.id_rol
+Ref: usuario_rol.id_asignador > usuario.id_usuario
+
+Ref: rol_permiso.id_rol > rol.id_rol
+Ref: rol_permiso.id_permiso > permiso.id_permiso
+
+Ref: password_reset_token.id_usuario > usuario.id_usuario
+Ref: token_revocado.id_usuario > usuario.id_usuario
+
+
+// Estructura académica
+
+Ref: modulo.id_curso > curso.id_curso
+Ref: leccion.id_modulo > modulo.id_modulo
+Ref: archivo_leccion.id_leccion > leccion.id_leccion
+
+
+// Responsables de cursos
+
+Ref: usuario_curso.id_usuario > usuario.id_usuario
+Ref: usuario_curso.id_curso > curso.id_curso
+
+
+// Inscripciones y recursos
+
+Ref: inscripcion.id_usuario > usuario.id_usuario
+Ref: inscripcion.id_curso > curso.id_curso
+
+Ref: recurso_educativo.id_usuario > usuario.id_usuario
+Ref: recurso_educativo.id_curso > curso.id_curso
+
+
+// Evaluaciones
+
+Ref: evaluacion.id_curso > curso.id_curso
+Ref: pregunta.id_evaluacion > evaluacion.id_evaluacion
+Ref: opcion.id_pregunta > pregunta.id_pregunta
+
+
+// Grupos de estudio
+
+Ref: usuario_grupo.id_usuario > usuario.id_usuario
+Ref: usuario_grupo.id_grupo > grupo_estudio.id_grupo
+
+
+// Publicaciones y reacciones
+
+Ref: publicacion.id_usuario > usuario.id_usuario
+Ref: reaccion_p.id_publicacion > publicacion.id_publicacion
+Ref: reaccion_p.id_usuario > usuario.id_usuario
+
+
+// Progreso y actividad
+
+Ref: progreso.id_usuario > usuario.id_usuario
+Ref: progreso.id_curso > curso.id_curso
+
+Ref: actividad_diaria.id_usuario > usuario.id_usuario
+Ref: actividad_diaria.id_leccion > leccion.id_leccion
+
+
+// Skills
+
+Ref: curso_skill_prerequisito.id_curso > curso.id_curso
+Ref: curso_skill_prerequisito.id_skill > skill.id_skill
+
+Ref: curso_skill_genera.id_curso > curso.id_curso
+Ref: curso_skill_genera.id_skill > skill.id_skill
+Ref: curso_skill_genera.id_leccion > leccion.id_leccion
+
+Ref: pregunta_skill.id_pregunta > pregunta.id_pregunta
+Ref: pregunta_skill.id_skill > skill.id_skill
+
+
+// Dominio de habilidades e IA
+
+Ref: dominio_skill.id_respuesta_ia > respuesta_ia.id_respuesta_ia
+Ref: dominio_skill.id_usuario > usuario.id_usuario
+
+Ref: skill_dominio_skill.id_skill > skill.id_skill
+Ref: skill_dominio_skill.id_dominio_skill > dominio_skill.id_dominio_skill
+
+
+// Roadmap
+
+Ref: roadmap.id_usuario > usuario.id_usuario
+Ref: roadmap.id_curso > curso.id_curso
+Ref: roadmap.id_evaluacion > evaluacion.id_evaluacion
+
+Ref: detalle_ruta.id_ruta > roadmap.id_ruta
+Ref: detalle_ruta.id_modulo > modulo.id_modulo
+Ref: detalle_ruta.id_leccion > leccion.id_leccion
+
+
+// Respuestas de evaluaciones
+
+Ref: respuesta_evaluacion_usuario.id_respuesta_ia > respuesta_ia.id_respuesta_ia
+Ref: respuesta_evaluacion_usuario.id_evaluacion > evaluacion.id_evaluacion
+Ref: respuesta_evaluacion_usuario.id_usuario > usuario.id_usuario
