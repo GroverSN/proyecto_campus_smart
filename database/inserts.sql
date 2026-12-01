@@ -1,4 +1,4 @@
-$2b$10$03Q1TAKb10FxBq5GzsD0xucFjGaPALXhXmxjlArjLrPmrisRzx8e6$2b$10$4V9L2HTDX1l3LM0uUmP4CempQBaVNwNJ30OluonJuqXmsnDUzIzS6$2b$10$BlJ73TWvebA/lOOBkubHXOIYrBGlh19T.JA7CH1g4qzbcGEuIumDu-- ==========================================
+-- ==========================================
 -- SEEDER BASE: ROLES, PERMISOS, USUARIOS,
 -- SKILLS, CURSOS, MODULOS, LECCIONES Y PDFs
 -- ==========================================
@@ -96,7 +96,7 @@ INSERT INTO usuario (
 )
 SELECT
   'Carlos', 'Mamani', 'Quispe', '7001001', 'admin@campussmart.edu', 'admin_demo',
-  '$2b$10$REEMPLAZAR_CON_HASH_REAL_ADMIN', 'Activo'
+  '$2b$10$I1I/q6wOcXwyVPA9QAZ3TOR92PPhWTlhD0YyjiSWvl9xySTcs50ca', 'Activo'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo = 'admin@campussmart.edu');
 
 INSERT INTO usuario (
@@ -104,7 +104,7 @@ INSERT INTO usuario (
 )
 SELECT
   'Valeria', 'Apaza', 'Condori', '7001002', 'docente@campussmart.edu', 'docente_demo',
-  '$2b$10$REEMPLAZAR_CON_HASH_REAL_DOCENTE', 'Activo'
+  '$2b$10$sb6brdjneSLsA4oQR8xzgeybdy3KwDdf3a01mAw9frpnhAr9.ocVC', 'Activo'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo = 'docente@campussmart.edu');
 
 INSERT INTO usuario (
@@ -112,7 +112,7 @@ INSERT INTO usuario (
 )
 SELECT
   'Mateo', 'Choque', 'Flores', '7001003', 'estudiante@campussmart.edu', 'estudiante_demo',
-  '$2b$10$REEMPLAZAR_CON_HASH_REAL_ESTUDIANTE', 'Activo'
+  '$2b$10$u2Xv0lkzellYlR0W5T4gTu093NLP.RGcrLGKHnXYOegFmvcEIzVWi', 'Activo'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo = 'estudiante@campussmart.edu');
 
 -- 5. USUARIO_ROL

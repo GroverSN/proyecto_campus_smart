@@ -1,3 +1,4 @@
+/// <reference path="../types/pg.d.ts" />
 import 'dotenv/config';
 import { types } from 'pg';
 import { DataSource } from 'typeorm';

@@ -1,3 +1,4 @@
+/// <reference path="./types/pg.d.ts" />
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
